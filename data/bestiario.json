@@ -1,0 +1,69 @@
+{
+  "criaturas": [
+    {
+      "id": "goblin",
+      "nome": "Goblin",
+      "tipo": "Humanoide",
+      "nivel_perigo": 1,
+      "descricao": "Criatura pequena e sorrateira que ataca em grupos.",
+      "hp": 18,
+      "defesa": 12,
+      "ataque": "+3",
+      "dano": "1d6+1",
+      "atributos": { "FOR": 8, "DES": 14, "CON": 10, "INT": 8, "SAB": 8, "CAR": 8 },
+      "habilidades": ["Fuga Rápida: pode usar ação bônus para se mover 3m sem provocar ataque de oportunidade"]
+    },
+    {
+      "id": "esqueleto",
+      "nome": "Esqueleto",
+      "tipo": "Morto-Vivo",
+      "nivel_perigo": 1,
+      "descricao": "Ossada animada por magia sombria. Imune a veneno e doenças.",
+      "hp": 25,
+      "defesa": 13,
+      "ataque": "+4",
+      "dano": "1d8+2",
+      "atributos": { "FOR": 12, "DES": 14, "CON": 10, "INT": 3, "SAB": 8, "CAR": 5 },
+      "habilidades": ["Imune a Veneno", "Vulnerável a dano Sagrado (+2d6 adicional)"]
+    },
+    {
+      "id": "ogro",
+      "nome": "Ogro",
+      "tipo": "Gigante",
+      "nivel_perigo": 3,
+      "descricao": "Brutamontes de pele grossa que usa troncos como armas.",
+      "hp": 75,
+      "defesa": 14,
+      "ataque": "+6",
+      "dano": "2d8+5",
+      "atributos": { "FOR": 20, "DES": 8, "CON": 18, "INT": 5, "SAB": 7, "CAR": 7 },
+      "habilidades": ["Esmagar: causa 3d6+5 e derruba (1 vez/combate)", "Pele Grossa: redução de dano 3"]
+    },
+    {
+      "id": "vampiro_menor",
+      "nome": "Vampiro Menor",
+      "tipo": "Morto-Vivo",
+      "nivel_perigo": 5,
+      "descricao": "Servo sanguinário de um vampiro maior. Drena vida com o toque.",
+      "hp": 90,
+      "defesa": 16,
+      "ataque": "+8",
+      "dano": "2d6+4 + dreno 1d6 HP",
+      "atributos": { "FOR": 16, "DES": 18, "CON": 14, "INT": 12, "SAB": 12, "CAR": 16 },
+      "habilidades": ["Dreno de Vida: recupera HP igual ao dano causado", "Regeneração 5: regenera 5 HP/turno (exceto dano sagrado ou fogo)", "Fraqueza à Luz: em luz solar recebe -2 em tudo"]
+    },
+    {
+      "id": "dragao_jovem",
+      "nome": "Dragão Jovem",
+      "tipo": "Dragão",
+      "nivel_perigo": 8,
+      "descricao": "Dragão em crescimento com sopro de fogo devastador.",
+      "hp": 200,
+      "defesa": 18,
+      "ataque": "+10",
+      "dano": "3d8+6",
+      "atributos": { "FOR": 22, "DES": 12, "CON": 20, "INT": 14, "SAB": 12, "CAR": 16 },
+      "habilidades": ["Sopro de Fogo: área 9m, 8d6 fogo (Reflex CD18 = metade)", "Arranhões: 2 ataques por ação", "Asa: pode usar ação de movimento para voar"]
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "classes": [
+    {
+      "id": "paladino",
+      "nome": "Paladino",
+      "descricao": "Guerreiro sagrado que canaliza o poder divino para proteger aliados e destruir o mal.",
+      "tipo": "corpo-a-corpo",
+      "atributo_primario": "CON",
+      "atributo_secundario": "CAR",
+      "hp_base": 30,
+      "mp_base": 15,
+      "hp_por_nivel": "1d10+5",
+      "mp_por_nivel": 10,
+      "bonus_inicial": { "CON": 1 },
+      "itens_iniciais": ["Escudo (+1 CA)", "Espada (2d6)", "Armadura de Placas Média (+4 CA)", "Poção de Vida (2d6)", "Poção de Mana (2d4)", "50 Moedas"],
+      "habilidades_iniciais": [
+        { "id": "escudo_divino", "nome": "Escudo Divino", "custo_mp": 8, "descricao": "Cria um escudo que suporta 8 de dano em si mesmo ou aliado.", "tipo": "ativo" },
+        { "id": "defender", "nome": "Defender", "custo_mp": 0, "descricao": "Usa o escudo para defender golpes (metade do dano). 1 uso por turno. Pode defender aliados próximos.", "tipo": "reacao" },
+        { "id": "duro_de_matar_pal", "nome": "Duro de Matar", "custo_mp": 0, "descricao": "Ignora um dano fatal, ficando com 1 HP. 1 uso por dia.", "tipo": "passivo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "cura_divina", "nome": "Cura Divina", "custo_mp": 0, "descricao": "Canaliza prece para curar aliado removendo efeitos negativos. 2 usos, recarrega após rezar em descanso.", "tipo": "ativo" },
+        { "id": "provocar_pal", "nome": "Provocar", "custo_mp": 0, "descricao": "Provoca todos os inimigos em área (CD CAR+2 vs SAB do alvo).", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "campeao_sagrado",
+          "nome": "Campeão Sagrado",
+          "descricao": "Guerreiro ofensivo que maximiza o dano divino contra o mal.",
+          "bonus": "Golpes Sagrados causam +1d6 adicional contra inimigos malignos.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_cs_julgamento", "nome": "Julgamento Divino", "custo_mp": 10, "descricao": "Golpe que causa 4d8 dano radiante. Inimigos malignos ficam marcados por 3 turnos (+1d6 em todos os ataques)." },
+            { "nivel": 10, "id": "sub_cs_avatar", "nome": "Avatar da Justiça", "custo_mp": 15, "descricao": "Por 3 turnos: +3 acerto, +2d8 dano radiante, imune a CC." },
+            { "nivel": 15, "id": "sub_cs_execucao", "nome": "Execução Sagrada", "custo_mp": 20, "descricao": "Se o alvo estiver abaixo de 25% HP, causa dano triplicado. Requisito: Golpe do Julgamento." }
+          ]
+        },
+        {
+          "id": "guardiao_divino",
+          "nome": "Guardião Divino",
+          "descricao": "Protetor supremo que sacrifica si mesmo pelos aliados.",
+          "bonus": "Pode redirecionar até 30% do dano de aliados adjacentes para si mesmo.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_gd_bastiao", "nome": "Bastião Inabalável", "custo_mp": 8, "descricao": "Por 2 turnos: recebe 50% do dano dos aliados em 6m, mas reduz esse dano em 40%." },
+            { "nivel": 10, "id": "sub_gd_fortaleza", "nome": "Fortaleza Viva", "custo_mp": 12, "descricao": "Aura de 9m: aliados recebem +3 CA e +2 em resistências. Dura 3 turnos." },
+            { "nivel": 15, "id": "sub_gd_imortal", "nome": "Imortalidade Temporária", "custo_mp": 20, "descricao": "Por 1 turno, você e aliados adjacentes são imunes a dano letal. 1 uso por dia." }
+          ]
+        }
+      ],
+      "niveis": [
+        {
+          "nivel": 1,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "luz_protetora", "nome": "Luz Protetora", "custo_mp": 8, "descricao": "Concede +2 CA a um aliado por 2 turnos.", "tipo": "ativo" },
+            { "id": "golpe_sagrado", "nome": "Golpe Sagrado", "custo_mp": 6, "descricao": "Ataque causa +2d6 dano. Contra inimigos malignos causa 3d7.", "tipo": "ativo" },
+            { "id": "codigo_conduta", "nome": "Código de Conduta", "custo_mp": 0, "descricao": "Paladinos não aceitam aliados malignos. Atos malignos voluntários removem todas as habilidades até penitência.", "tipo": "passivo" },
+            { "id": "detectar_mal", "nome": "Detectar o Mal", "custo_mp": 0, "descricao": "Lança detectar o mal à vontade sem gastar MP.", "tipo": "passivo" }
+          ]
+        },
+        {
+          "nivel": 2,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "aura_coragem", "nome": "Aura de Coragem", "custo_mp": 0, "descricao": "Aliados próximos recebem +1 em testes de resistência.", "tipo": "aura" },
+            { "id": "escudo_fe", "nome": "Escudo da Fé", "custo_mp": 6, "descricao": "Absorve 6 de dano em um aliado.", "tipo": "ativo" },
+            { "id": "destruir_mal", "nome": "Destruir o Mal", "custo_mp": 8, "descricao": "Ação livre antes de atacar. Contra maligno: +CAR no ataque e +nível no dano. 1 uso/dia (+1 a cada 3 níveis).", "tipo": "ativo" },
+            { "id": "cura_maos", "nome": "Cura Pelas Mãos", "custo_mp": 12, "descricao": "Cura 2d8+3 PV com toque. Aumenta 1d8+2 a cada 4 níveis. Causa dano a mortos-vivos. Usos: 1+CAR/dia.", "tipo": "ativo" }
+          ]
+        },
+        {
+          "nivel": 3,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "investida_sagrada", "nome": "Investida Sagrada", "custo_mp": 8, "descricao": "Avança e causa 2d8 de dano.", "tipo": "ativo" },
+            { "id": "bencao_divina", "nome": "Bênção Divina", "custo_mp": 5, "descricao": "Aliado recebe +1 em ataques por 3 turnos.", "tipo": "ativo" },
+            { "id": "graca_divina", "nome": "Graça Divina", "custo_mp": 0, "descricao": "Soma modificador de CAR em todos os testes de resistência.", "tipo": "passivo" },
+            { "id": "aura_coragem_2", "nome": "Aura de Coragem Aprimorada", "custo_mp": 0, "descricao": "Imune a medo. Aliados em 3m recebem +4 em testes de resistência contra medo.", "tipo": "passivo", "requisito": "aura_coragem" }
+          ]
+        },
+        {
+          "nivel": 4,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "saude_divina", "nome": "Saúde Divina", "custo_mp": 0, "descricao": "Imune a doenças mundanas.", "tipo": "passivo" },
+            { "id": "canalizar_energia", "nome": "Canalizar Energia Positiva", "custo_mp": 0, "descricao": "Emanação 9m: cura vivos ou dano mortos-vivos (1d6, +1d6 a cada 4 níveis). CD 10+nível/2+CAR. Usos: 1+CAR/dia.", "tipo": "ativo" },
+            { "id": "bencao_justica", "nome": "Bênção da Justiça", "custo_mp": 0, "descricao": "Escolha: Magias Divinas de 1º nível (attr: SAB) OU Poderes de Paladino (Arma da Fé, Armadura da Fé etc). Irreversível.", "tipo": "passivo" }
+          ]
+        },
+        {
+          "nivel": 5,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "vinculo_divino", "nome": "Vínculo Divino", "custo_mp": 0, "descricao": "Escolha: Talento de combate/poder concedido (mais a cada 5 níveis) OU Montaria Sagrada. Irreversível.", "tipo": "passivo" },
+            { "id": "remover_condicao", "nome": "Remover Condição", "custo_mp": 0, "descricao": "Ao usar Cura Pelas Mãos, também remove 1 condição escolhida. A cada 3 níveis pode escolher outra condição.", "tipo": "passivo", "requisito": "cura_maos" }
+          ]
+        },
+        {
+          "nivel": 6,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "escudo_luz", "nome": "Escudo da Luz", "custo_mp": 10, "descricao": "Escudo divino absorve 12+CAR de dano por 2 turnos.", "tipo": "ativo", "requisito": "escudo_fe" },
+            { "id": "golpe_purificador", "nome": "Golpe Purificador", "custo_mp": 8, "descricao": "Ataque causa +3d6 dano radiante. Contra malignos: +3d6 adicionais.", "tipo": "ativo", "requisito": "golpe_sagrado" }
+          ]
+        },
+        {
+          "nivel": 7,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "cura_aprimorada_pal", "nome": "Cura Sagrada Aprimorada", "custo_mp": 0, "descricao": "Cura Pelas Mãos cura +1d8 adicional.", "tipo": "passivo", "requisito": "cura_maos" },
+            { "id": "investida_purificadora", "nome": "Investida Purificadora", "custo_mp": 10, "descricao": "Investida causa 3d8 dano radiante e empurra alvo 2m.", "tipo": "ativo", "requisito": "investida_sagrada" },
+            { "id": "defensor_sagrado", "nome": "Defensor Sagrado", "custo_mp": 0, "descricao": "Com escudo: +2 CA e 1 ação de defesa extra por turno.", "tipo": "passivo" },
+            { "id": "bencao_campiao", "nome": "Bênção do Campeão", "custo_mp": 6, "descricao": "Aliado recebe +2 em ataques por 3 turnos. A cada 4 níveis pode selecionar +1 aliado.", "tipo": "ativo", "requisito": "bencao_divina" }
+          ]
+        },
+        {
+          "nivel": 8,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "canalizacao_potente", "nome": "Canalização Potente", "custo_mp": 0, "descricao": "Canalizar Energia causa +2d6 adicionais.", "tipo": "passivo", "requisito": "canalizar_energia" },
+            { "id": "espada_fe", "nome": "Espada da Fé", "custo_mp": 0, "descricao": "Ataques causam +1d6 radiante permanente.", "tipo": "passivo" },
+            { "id": "guardiao_divino_hab", "nome": "Guardião Divino", "custo_mp": 0, "descricao": "Quando aliado em 3m sofre dano, pode receber metade no lugar dele (reação).", "tipo": "reacao" },
+            { "id": "luz_restauradora", "nome": "Luz Restauradora", "custo_mp": 10, "descricao": "Cura aliado em 5d8+CAR.", "tipo": "ativo" }
+          ]
+        },
+        {
+          "nivel": 9,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "aura_fe", "nome": "Aura da Fé", "custo_mp": 0, "descricao": "Aliados na aura recebem +1 CA e +1 resistência.", "tipo": "aura" },
+            { "id": "golpe_julgamento", "nome": "Golpe do Julgamento", "custo_mp": 10, "descricao": "Ataque causa +4d6 radiante. Malignos ficam abalados por 1 turno.", "tipo": "ativo" },
+            { "id": "resistencia_divina", "nome": "Resistência Divina", "custo_mp": 0, "descricao": "Resistência 5 contra dano mágico.", "tipo": "passivo" },
+            { "id": "escudo_consagrado", "nome": "Escudo Consagrado", "custo_mp": 0, "descricao": "Ao bloquear dano com escudo: redução de dano 3 por 1 turno.", "tipo": "passivo" }
+          ]
+        },
+        {
+          "nivel": 10,
+          "escolhas": 1,
+          "habilidades": [
+            { "id": "martelo_justica", "nome": "Martelo da Justiça", "custo_mp": 12, "descricao": "Ataque causa 5d6 dano radiante e pode derrubar inimigo.", "tipo": "ativo" },
+            { "id": "aura_vida", "nome": "Aura da Vida", "custo_mp": 8, "descricao": "Aliados na aura regeneram 2 PV por turno. Gasta 4 MP/turno.", "tipo": "aura" },
+            { "id": "executor_divino", "nome": "Executor Divino", "custo_mp": 12, "descricao": "Contra inimigos malignos: +2 ataque e +2 dano.", "tipo": "passivo" },
+            { "id": "bencao_protecao", "nome": "Bênção de Proteção", "custo_mp": 10, "descricao": "Aliado recebe redução de dano 5 por 2 turnos.", "tipo": "ativo" }
+          ]
+        },
+        { "nivel": 11, "escolhas": 1, "habilidades": [
+            { "id": "furia_luz", "nome": "Fúria da Luz", "custo_mp": 12, "descricao": "Durante 2 turnos ataques causam +2d8 radiante.", "tipo": "ativo" },
+            { "id": "golpe_redencao", "nome": "Golpe da Redenção", "custo_mp": 0, "descricao": "Se inimigo morrer com seu ataque, cura aliados próximos em 2d6.", "tipo": "passivo" },
+            { "id": "guardiao_inabalavel", "nome": "Guardião Inabalável", "custo_mp": 0, "descricao": "+3 CA enquanto estiver defendendo aliados.", "tipo": "passivo" },
+            { "id": "aura_guerra", "nome": "Aura de Guerra", "custo_mp": 0, "descricao": "Aliados recebem +2 dano corpo-a-corpo.", "tipo": "aura" }
+        ]},
+        { "nivel": 12, "escolhas": 1, "habilidades": [
+            { "id": "expulsao_sagrada", "nome": "Expulsão Sagrada", "custo_mp": 12, "descricao": "Mortos-vivos devem passar em Vontade ou ficam paralisados por 1 turno.", "tipo": "ativo" },
+            { "id": "espada_consagrada", "nome": "Espada Consagrada", "custo_mp": 0, "descricao": "Ataques contra malignos causam +2d8 radiante.", "tipo": "passivo", "requisito": "golpe_sagrado" },
+            { "id": "cura_milagrosa", "nome": "Cura Milagrosa", "custo_mp": 0, "descricao": "Cura Pelas Mãos pode curar dois aliados ao mesmo tempo.", "tipo": "passivo", "requisito": "cura_maos" },
+            { "id": "sentinela_divina", "nome": "Sentinela Divina", "custo_mp": 0, "descricao": "Inimigos que atacarem aliados na aura recebem 1d8 dano radiante.", "tipo": "aura" }
+        ]},
+        { "nivel": 13, "escolhas": 1, "habilidades": [
+            { "id": "clamor_sagrado", "nome": "Clamor Sagrado", "custo_mp": 14, "descricao": "Todos os aliados em 9m recebem +2 em todos os testes por 3 turnos.", "tipo": "ativo" },
+            { "id": "purificar_corrupcao", "nome": "Purificar Corrupção", "custo_mp": 10, "descricao": "Remove todos os efeitos negativos de um aliado, incluindo Supressão.", "tipo": "ativo" }
+        ]},
+        { "nivel": 14, "escolhas": 1, "habilidades": [
+            { "id": "armadura_sagrada", "nome": "Armadura Sagrada", "custo_mp": 0, "descricao": "+2 CA permanente enquanto estiver com armadura.", "tipo": "passivo" },
+            { "id": "julgamento_final", "nome": "Julgamento Final", "custo_mp": 16, "descricao": "Causa 6d8 dano radiante em área 6m. Malignos ficam cegos por 2 turnos.", "tipo": "ativo" }
+        ]},
+        { "nivel": 15, "escolhas": 1, "habilidades": [
+            { "id": "poder_sagrado", "nome": "Poder Sagrado", "custo_mp": 0, "descricao": "+4 em ataques e dano por 1 minuto. Ação padrão. 1 uso/dia.", "tipo": "ativo" },
+            { "id": "ressurreicao_menor", "nome": "Ressurreição Menor", "custo_mp": 20, "descricao": "Estabiliza e restaura 50% HP de personagem morto há menos de 1 hora. 1 uso/dia.", "tipo": "ativo" }
+        ]},
+        { "nivel": 16, "escolhas": 1, "habilidades": [
+            { "id": "aura_invencivel", "nome": "Aura Invencível", "custo_mp": 12, "descricao": "Aura 9m: aliados são imunes a CC por 2 turnos. 2 usos/dia.", "tipo": "aura" },
+            { "id": "escudo_sagrado_total", "nome": "Escudo Sagrado Total", "custo_mp": 15, "descricao": "Absorve 30+CAR de dano total para todos aliados em 3m por 1 turno.", "tipo": "ativo" }
+        ]},
+        { "nivel": 17, "escolhas": 1, "habilidades": [
+            { "id": "luz_cegante", "nome": "Luz Cegante", "custo_mp": 14, "descricao": "Explosão de luz divina: todos inimigos em 9m ficam cegos por 1 turno (Resistência SAB CD 18).", "tipo": "ativo" },
+            { "id": "golpe_aniquilador", "nome": "Golpe Aniquilador", "custo_mp": 18, "descricao": "Combo: requer Golpe Sagrado + Golpe Purificador. Causa 8d8 dano radiante. Malignos não podem ser ressuscitados.", "tipo": "ativo", "requisito": "golpe_purificador", "combo": ["golpe_sagrado", "golpe_purificador"] }
+        ]},
+        { "nivel": 18, "escolhas": 1, "habilidades": [
+            { "id": "presenca_divina", "nome": "Presença Divina", "custo_mp": 16, "descricao": "Aura permanente: inimigos em 6m têm desvantagem (-2) em ataques.", "tipo": "aura" },
+            { "id": "toque_sagrado_maior", "nome": "Toque Sagrado Maior", "custo_mp": 14, "descricao": "Cura aliado em 8d8+CAR e remove TODOS os efeitos negativos.", "tipo": "ativo", "requisito": "cura_maos" }
+        ]},
+        { "nivel": 19, "escolhas": 1, "habilidades": [
+            { "id": "forma_divina", "nome": "Forma Divina", "custo_mp": 20, "descricao": "Por 3 turnos: +5 CA, +3d8 radiante em todos os ataques, imune a dano sombrio/necrótico.", "tipo": "ativo" },
+            { "id": "campeao_mortal", "nome": "Campeão Mortal", "custo_mp": 0, "descricao": "Duro de Matar pode ser usado 3 vezes por dia.", "tipo": "passivo", "requisito": "duro_de_matar_pal" }
+        ]},
+        { "nivel": 20, "escolhas": 1, "habilidades": [
+            { "id": "avatar_sagrado", "nome": "Avatar Sagrado", "custo_mp": 25, "descricao": "Por 5 turnos: +6 CA, +4d10 radiante, cura 3d6/turno, imune a CC e morte instantânea.", "tipo": "ativo" },
+            { "id": "milagre_menor", "nome": "Milagre Menor", "custo_mp": 20, "descricao": "Reverte UMA ação do turno anterior (dano, efeito, morte de aliado). 1 uso/dia.", "tipo": "ativo" }
+        ]},
+        { "nivel": 21, "escolhas": 1, "habilidades": [
+            { "id": "aura_lendaria", "nome": "Aura Lendária", "custo_mp": 0, "descricao": "Aura permanente ampliada para 12m com todos os efeitos de auras anteriores.", "tipo": "aura" }
+        ]},
+        { "nivel": 22, "escolhas": 1, "habilidades": [
+            { "id": "escudo_divino_total", "nome": "Escudo Divino Total", "custo_mp": 18, "descricao": "Escudo absorve 50 de dano para todos aliados em 6m por 2 turnos.", "tipo": "ativo" }
+        ]},
+        { "nivel": 23, "escolhas": 1, "habilidades": [
+            { "id": "golpe_celestial", "nome": "Golpe Celestial", "custo_mp": 22, "descricao": "Causa 10d10 dano radiante puro. Ignora qualquer redução de dano.", "tipo": "ativo" }
+        ]},
+        { "nivel": 24, "escolhas": 1, "habilidades": [
+            { "id": "cura_total", "nome": "Cura Total", "custo_mp": 25, "descricao": "Restaura TODOS os HP de um aliado e remove TODOS os efeitos negativos. 1 uso/dia.", "tipo": "ativo" }
+        ]},
+        { "nivel": 25, "escolhas": 1, "habilidades": [
+            { "id": "campiao_bem", "nome": "Campeão do Bem", "custo_mp": 0, "descricao": "Redução de dano 20 por uma sessão inteira. Ação padrão. 1 uso/dia.", "tipo": "ativo" },
+            { "id": "santa_espada", "nome": "Santa Espada", "custo_mp": 30, "descricao": "Golpe definitivo: 15d12 dano radiante. Malignos devem resistir (CD 25) ou morrem instantaneamente.", "tipo": "ativo" }
+        ]}
+      ]
+    },
+    {
+      "id": "bruxo",
+      "nome": "Bruxo",
+      "descricao": "Conjurador sombrio que fez um pacto com forças do abismo, dominando magias de maldição e invocação.",
+      "tipo": "distancia",
+      "atributo_primario": "CAR",
+      "atributo_secundario": "INT",
+      "hp_base": 15,
+      "mp_base": 20,
+      "hp_por_nivel": "1d8+2",
+      "mp_por_nivel": 10,
+      "bonus_inicial": { "CAR": 1 },
+      "itens_iniciais": ["Rapieira (1d6) ou Cimitarra (1d6)", "Armadura de Couro Leve (+2 CA)", "Poção de Vida (2d6)", "Poção de Mana (2d4)", "150 Moedas"],
+      "habilidades_iniciais": [
+        { "id": "missil_magico_brx", "nome": "Míssil Mágico", "custo_mp": 1, "descricao": "Projétil mágico causa 1d2 dano. A cada 4 níveis ganha +1d. No nível 12: 0 MP e causa 5d12.", "tipo": "ativo" },
+        { "id": "toque_nefasto", "nome": "Toque Nefasto", "custo_mp": 6, "descricao": "Toca o alvo causando 2d5. Se visivelmente machucado, causa 2d7.", "tipo": "ativo" },
+        { "id": "pacto_bruxo", "nome": "Pacto Bruxo", "custo_mp": 0, "descricao": "Escolhe um Familiar: Gato (+1 CAR), Corvo (+1 INT), Coelho (+1 DES), Cachorro (+1 FOR), Coruja (+1 SAB).", "tipo": "passivo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "raio_energia", "nome": "Raio de Energia", "custo_mp": 0, "descricao": "Raio que causa 1d20. Se matar, ricocheteia para inimigo próximo com metade do dano. 4 usos/dia.", "tipo": "ativo" },
+        { "id": "toque_infernal", "nome": "Toque Infernal", "custo_mp": 10, "descricao": "Queima o oponente causando 3d8.", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "senhor_abismo",
+          "nome": "Senhor do Abismo",
+          "descricao": "Mestre de invocações sombrias e controle de criaturas do além.",
+          "bonus": "Criaturas invocadas têm +2d6 dano e +50% de HP.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_sa_exercito", "nome": "Exército das Trevas", "custo_mp": 15, "descricao": "Invoca 3 criaturas sombrias menores por 4 turnos. Cada uma causa 2d6/turno." },
+            { "nivel": 10, "id": "sub_sa_rei_trevas", "nome": "Rei das Trevas", "custo_mp": 20, "descricao": "Invoca um Senhor das Sombras que persiste por 5 turnos causando 4d8/turno e aplicando Supressão." },
+            { "nivel": 15, "id": "sub_sa_apocalipse", "nome": "Apocalipse Sombrio", "custo_mp": 30, "descricao": "Invoca portal permanente por 3 turnos: a cada turno causa 6d10 sombrio em área 12m." }
+          ]
+        },
+        {
+          "id": "amaldicoador",
+          "nome": "Amaldiçoador",
+          "descricao": "Especialista em maldições persistentes que enfraquecem e destroem.",
+          "bonus": "Maldições duram +2 turnos e causam +1d6 adicional.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_am_cadeia", "nome": "Cadeia de Maldições", "custo_mp": 12, "descricao": "Aplica 2 maldições diferentes simultaneamente no mesmo alvo." },
+            { "nivel": 10, "id": "sub_am_maldito", "nome": "O Maldito", "custo_mp": 18, "descricao": "Alvo fica permanentemente amaldiçoado (-3 em tudo) até morrer ou receber Bênção de nível 10+." },
+            { "nivel": 15, "id": "sub_am_hex_supremo", "nome": "Hex Supremo", "custo_mp": 25, "descricao": "Maldição que se espalha: se o alvo morrer sob maldição, todos adjacentes também ficam amaldiçoados." }
+          ]
+        }
+      ],
+      "niveis": [
+        { "nivel": 1, "escolhas": 1, "habilidades": [
+            { "id": "sombra_corrosiva", "nome": "Sombra Corrosiva", "custo_mp": 4, "descricao": "2d6 dano sombrio e reduz cura recebida em 50% por 2 turnos.", "tipo": "ativo" },
+            { "id": "aura_sombria", "nome": "Aura Sombria", "custo_mp": 0, "descricao": "Inimigos em 3m recebem -1 em testes de ataque.", "tipo": "aura" },
+            { "id": "toque_profano", "nome": "Toque Profano", "custo_mp": 3, "descricao": "1d10 dano sombrio. Se alvo amaldiçoado: +1d8.", "tipo": "ativo" },
+            { "id": "veu_sombras", "nome": "Véu das Sombras", "custo_mp": 4, "descricao": "+2 furtividade e +1 CA por 2 turnos.", "tipo": "ativo" }
+        ]},
+        { "nivel": 2, "escolhas": 1, "habilidades": [
+            { "id": "correntes_trevas", "nome": "Correntes das Trevas", "custo_mp": 6, "descricao": "Prende inimigo por 1 turno causando 1d8 dano.", "tipo": "ativo" },
+            { "id": "dreno_vital", "nome": "Dreno Vital", "custo_mp": 5, "descricao": "Causa 2d6 dano e cura metade do dano causado.", "tipo": "ativo" },
+            { "id": "marca_agonia", "nome": "Marca da Agonia", "custo_mp": 4, "descricao": "Marca inimigo por 3 turnos: ataques contra ele causam +1d6.", "tipo": "ativo" },
+            { "id": "sussurros_abismo", "nome": "Sussurros do Abismo", "custo_mp": 0, "descricao": "Inimigo sofre -2 em testes de resistência contra magia por 2 turnos.", "tipo": "ativo" }
+        ]},
+        { "nivel": 3, "escolhas": 1, "habilidades": [
+            { "id": "maldicao_profana", "nome": "Maldição Profana", "custo_mp": 6, "descricao": "Alvo recebe +2 dano de todas as fontes por 2 turnos.", "tipo": "ativo" },
+            { "id": "sombras_protetoras", "nome": "Sombras Protetoras", "custo_mp": 5, "descricao": "+2 CA por 2 turnos.", "tipo": "ativo" },
+            { "id": "rajada_sombria", "nome": "Rajada Sombria", "custo_mp": 6, "descricao": "2d8 dano sombrio.", "tipo": "ativo" },
+            { "id": "eco_maldito", "nome": "Eco Maldito", "custo_mp": 0, "descricao": "Se inimigo amaldiçoado morrer, inimigo próximo (1 mov) recebe 2d8 sombrio.", "tipo": "passivo" }
+        ]},
+        { "nivel": 4, "escolhas": 1, "habilidades": [
+            { "id": "explosao_sombria", "nome": "Explosão Sombria", "custo_mp": 10, "descricao": "Área: 2d8 dano sombrio.", "tipo": "ativo" },
+            { "id": "ritual_sombrio", "nome": "Ritual Sombrio", "custo_mp": 0, "descricao": "Recupera 2d6 MP.", "tipo": "ativo" },
+            { "id": "olho_trevas", "nome": "Olho das Trevas", "custo_mp": 0, "descricao": "+2 em testes mágicos por 3 turnos.", "tipo": "ativo" },
+            { "id": "armadura_abissal", "nome": "Armadura Abissal", "custo_mp": 8, "descricao": "+3 CA por 2 turnos.", "tipo": "ativo" }
+        ]},
+        { "nivel": 5, "escolhas": 1, "habilidades": [
+            { "id": "chamado_abissal", "nome": "Chamado Abissal", "custo_mp": 10, "descricao": "Invoca criatura sombria que causa 3d6/turno por 3 turnos.", "tipo": "ativo" },
+            { "id": "marca_abismo", "nome": "Marca do Abismo", "custo_mp": 0, "descricao": "Ataques contra alvo marcado recebem +2d6 dano.", "tipo": "passivo" },
+            { "id": "consumo_alma", "nome": "Consumo de Alma", "custo_mp": 0, "descricao": "Passiva: se inimigo morrer sob efeito de sua magia, recupera 1d6 MP.", "tipo": "passivo" },
+            { "id": "corrupcao_crescente", "nome": "Corrupção Crescente", "custo_mp": 6, "descricao": "Alvo amaldiçoado sofre 1d6 sombrio/turno por 3 turnos.", "tipo": "ativo" }
+        ]},
+        { "nivel": 6, "escolhas": 1, "habilidades": [
+            { "id": "tempestade_sombria", "nome": "Tempestade Sombria", "custo_mp": 10, "descricao": "Área: 4d8 dano sombrio.", "tipo": "ativo", "requisito": "explosao_sombria" },
+            { "id": "correntes_aprisionadoras", "nome": "Correntes Aprisionadoras", "custo_mp": 7, "descricao": "Prende por 2 turnos e causa 2d8 sombrio.", "tipo": "ativo", "requisito": "correntes_trevas" },
+            { "id": "dreno_maior", "nome": "Dreno Maior", "custo_mp": 8, "descricao": "3d6 dano, cura metade.", "tipo": "ativo", "requisito": "dreno_vital" },
+            { "id": "olhos_abismo", "nome": "Olhos do Abismo", "custo_mp": 0, "descricao": "+2 contra magia e detecta inimigos ocultos.", "tipo": "passivo" }
+        ]},
+        { "nivel": 7, "escolhas": 1, "habilidades": [
+            { "id": "maldicao_devastadora", "nome": "Maldição Devastadora", "custo_mp": 8, "descricao": "Alvo recebe +1d dano de todas as fontes por 3 turnos.", "tipo": "ativo", "requisito": "maldicao_profana" },
+            { "id": "armadura_sombria", "nome": "Armadura Sombria", "custo_mp": 14, "descricao": "+4 CA por 2 turnos.", "tipo": "ativo", "requisito": "sombras_protetoras" },
+            { "id": "parasita_sombrio", "nome": "Parasita Sombrio", "custo_mp": 7, "descricao": "Marca inimigo causando 2d6/turno por 3 turnos.", "tipo": "ativo" },
+            { "id": "ritual_sangue", "nome": "Ritual de Sangue", "custo_mp": 0, "descricao": "Recupera 3d6 MP, mas perde 3d6 HP.", "tipo": "ativo" }
+        ]},
+        { "nivel": 8, "escolhas": 1, "habilidades": [
+            { "id": "rajada_abissal", "nome": "Rajada Abissal", "custo_mp": 10, "descricao": "4d6 dano sombrio a um alvo.", "tipo": "ativo" },
+            { "id": "invocacao_aprimorada", "nome": "Invocação Sombria Aprimorada", "custo_mp": 0, "descricao": "Criatura invocada causa 3d6/turno.", "tipo": "passivo", "requisito": "chamado_abissal" },
+            { "id": "aura_desespero", "nome": "Aura de Desespero", "custo_mp": 0, "descricao": "Inimigos na aura recebem -2 ataque.", "tipo": "aura" },
+            { "id": "consumo_sombrio", "nome": "Consumo Sombrio", "custo_mp": 0, "descricao": "Passiva aprimorada: inimigo amaldiçoado morto recupera 2d6 MP.", "tipo": "passivo", "requisito": "consumo_alma" }
+        ]},
+        { "nivel": 9, "escolhas": 1, "habilidades": [
+            { "id": "chuva_sombras", "nome": "Chuva de Sombras", "custo_mp": 12, "descricao": "Área: 4d10 dano sombrio.", "tipo": "ativo" },
+            { "id": "marca_ruina", "nome": "Marca da Ruína", "custo_mp": 15, "descricao": "Alvo marcado recebe +3d dano de magias por 2 turnos.", "tipo": "ativo" },
+            { "id": "barreira_abismo", "nome": "Barreira do Abismo", "custo_mp": 0, "descricao": "Absorve 12 dano por 2 turnos.", "tipo": "ativo" },
+            { "id": "eco_trevas", "nome": "Eco das Trevas", "custo_mp": 0, "descricao": "Passiva: ao causar dano mágico, inimigo sofre +1d6 adicional.", "tipo": "passivo" }
+        ]},
+        { "nivel": 10, "escolhas": 1, "habilidades": [
+            { "id": "avatar_sombrio", "nome": "Avatar Sombrio", "custo_mp": 15, "descricao": "3 turnos: +2 ataque mágico, +2 CA, +2d8 sombrio.", "tipo": "ativo" },
+            { "id": "ritual_supremo", "nome": "Ritual Supremo", "custo_mp": 0, "descricao": "Recupera 4d6 MP.", "tipo": "ativo" },
+            { "id": "dominador_almas", "nome": "Dominador de Almas", "custo_mp": 0, "descricao": "Inimigo morto próximo: +1d8 dano por 2 turnos.", "tipo": "passivo" },
+            { "id": "maldicao_eterna", "nome": "Maldição Eterna", "custo_mp": 12, "descricao": "Maldição dura 5 turnos.", "tipo": "ativo" }
+        ]},
+        { "nivel": 11, "escolhas": 1, "habilidades": [
+            { "id": "portal_abissal", "nome": "Portal Abissal", "custo_mp": 16, "descricao": "Invoca 2 criaturas sombrias menores por 3 turnos (2d6/turno cada).", "tipo": "ativo", "requisito": "chamado_abissal" },
+            { "id": "maldicao_agonia", "nome": "Maldição da Agonia Eterna", "custo_mp": 12, "descricao": "+3 dano de todas fontes e 1d8 sombrio/turno por 3 turnos.", "tipo": "ativo", "requisito": "maldicao_profana" },
+            { "id": "dreno_essencia", "nome": "Dreno de Essência", "custo_mp": 10, "descricao": "3d8 sombrio, recupera MP=metade dano. Combo: alvo amaldiçoado = MP igual ao dano total.", "tipo": "ativo", "combo": ["maldicao_profana"] },
+            { "id": "guardiao_sombrio", "nome": "Guardião Sombrio", "custo_mp": 14, "descricao": "Sentinela das trevas protege por 3 turnos absorvendo 8 dano/turno.", "tipo": "ativo", "requisito": "chamado_abissal" }
+        ]},
+        { "nivel": 12, "escolhas": 1, "habilidades": [
+            { "id": "invocar_demonio", "nome": "Invocar Demônio Menor", "custo_mp": 18, "descricao": "Demônio por 4 turnos causando 3d6/turno. Sob Marca do Abismo: 4d6.", "tipo": "ativo", "requisito": "chamado_abissal" },
+            { "id": "tempestade_abismo", "nome": "Tempestade do Abismo", "custo_mp": 16, "descricao": "Área explode em 4d8 sombrio. Amaldiçoados recebem +2d8.", "tipo": "ativo" },
+            { "id": "mestre_invocacoes", "nome": "Mestre das Invocações", "custo_mp": 0, "descricao": "Criaturas invocadas: +1d6 dano e +1 turno de duração.", "tipo": "passivo", "requisito": "chamado_abissal" },
+            { "id": "consumo_alma_maior", "nome": "Consumo de Alma Maior", "custo_mp": 0, "descricao": "Inimigo sob magia morto: recupera 2d6 HP e 2d6 MP.", "tipo": "passivo", "requisito": "consumo_alma" }
+        ]}
+      ]
+    },
+    {
+      "id": "barbaro",
+      "nome": "Bárbaro",
+      "descricao": "Guerreiro selvagem que canaliza raiva primitiva para devastar inimigos com força bruta.",
+      "tipo": "corpo-a-corpo",
+      "atributo_primario": "FOR",
+      "atributo_secundario": "CON",
+      "hp_base": 20,
+      "mp_base": 15,
+      "hp_por_nivel": "1d5+2",
+      "mp_por_nivel": 5,
+      "bonus_inicial": { "FOR": 1 },
+      "itens_iniciais": ["Machado Grande ou Martelo de Guerra (2d6) ou 2x Machadinha (2d4)", "Armadura de Couro Média (+3 CA)", "2x Poção de Vida (2d6)", "0 Moedas"],
+      "habilidades_iniciais": [
+        { "id": "golpe_pesado_barb", "nome": "Golpe de Espada Pesado", "custo_mp": 3, "descricao": "+1d de dano ao acertar golpe. Apenas armas de 2 mãos.", "tipo": "ativo" },
+        { "id": "furia", "nome": "Fúria", "custo_mp": 0, "descricao": "+1d dano em Fúria. Abaixo de 50% HP: DOBRA qualquer dano. 4 usos/descanso longo, 2/curto. Acaba após 1 turno sem causar/tomar dano.", "tipo": "ativo" },
+        { "id": "duro_ferir", "nome": "Duro de Ferir", "custo_mp": 0, "descricao": "Ignora qualquer dano recebido durante 1 turno. 1 uso/sessão.", "tipo": "ativo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "investida_barb", "nome": "Investida", "custo_mp": 5, "descricao": "Avança até 2 ações de movimento, causa 2d6 e derruba (CD FOR vs CON).", "tipo": "ativo" },
+        { "id": "provocar_barb", "nome": "Provocar", "custo_mp": 0, "descricao": "Provoca todos inimigos em área (CD CAR+2 vs SAB).", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "berserker",
+          "nome": "Berserker",
+          "descricao": "Entra em estado de frenesi total, tornando-se imparável.",
+          "bonus": "Em Fúria: +1 ataque adicional por ação e imune a CC.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_bk_frenesi", "nome": "Frenesi Absoluto", "custo_mp": 0, "descricao": "Em Fúria: cada acerto reduz CD de manter a Fúria. Pode atacar mais de 2 alvos por turno." },
+            { "nivel": 10, "id": "sub_bk_incarnacao", "nome": "Encarnação da Guerra", "custo_mp": 0, "descricao": "Em Fúria: ignora toda redução de dano e cura 3 HP por acerto." },
+            { "nivel": 15, "id": "sub_bk_imortal", "nome": "Imortal de Batalha", "custo_mp": 0, "descricao": "Em Fúria: não pode morrer. HP fica travado em 1 até a Fúria acabar." }
+          ]
+        },
+        {
+          "id": "guerreiro_totem",
+          "nome": "Guerreiro Totem",
+          "descricao": "Recebe poderes espirituais de animais ancestrais.",
+          "bonus": "Escolhe um Totem: Urso (+CON, -DES), Lobo (+DES, velocidade), Corvo (+INT, +percepção).",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_gt_espirito", "nome": "Espírito Animal", "custo_mp": 8, "descricao": "Invoca espírito do totem por 3 turnos com efeitos poderosos baseados no animal escolhido." },
+            { "nivel": 10, "id": "sub_gt_fusao", "nome": "Fusão com o Totem", "custo_mp": 0, "descricao": "Em Fúria, manifesta parcialmente a forma do totem, ganhando sentidos e ataques sobrenaturais." },
+            { "nivel": 15, "id": "sub_gt_avatar_totem", "nome": "Avatar do Totem", "custo_mp": 15, "descricao": "Transforma-se completamente no animal do totem por 4 turnos com stats dobrados." }
+          ]
+        }
+      ],
+      "niveis": [
+        { "nivel": 1, "escolhas": 1, "habilidades": [
+            { "id": "esquiva_sobrenatural", "nome": "Esquiva Sobrenatural", "custo_mp": 0, "descricao": "Instintos apurados: nunca fica desprevenido.", "tipo": "passivo" },
+            { "id": "instinto_selvagem", "nome": "Instinto Selvagem", "custo_mp": 0, "descricao": "+1 em Iniciativa e Reflexos. A cada 6 níveis: +1.", "tipo": "passivo" },
+            { "id": "manopla_esmagadora", "nome": "Manopla Esmagadora", "custo_mp": 0, "descricao": "Arma de categoria maior: +1 margem de ameaça. Crítico: dano total x2.", "tipo": "passivo" },
+            { "id": "furia_brutal", "nome": "Fúria Brutal", "custo_mp": 0, "descricao": "Em Fúria: ataca primeiro inimigo ignorando adversidades, +2 em tudo.", "tipo": "passivo" }
+        ]},
+        { "nivel": 2, "escolhas": 1, "habilidades": [
+            { "id": "tempestade_batalha", "nome": "Tempestade da Batalha", "custo_mp": 0, "descricao": "Arma de categoria maior: Trespassar Aprimorado. Ao derrubar inimigo pode mover 2m antes do próximo ataque.", "tipo": "passivo" },
+            { "id": "grito_intimidador", "nome": "Grito Intimidador", "custo_mp": 0, "descricao": "Berro causa medo (CD 15+Intimidação).", "tipo": "ativo" },
+            { "id": "inabalavel", "nome": "Inabalável", "custo_mp": 0, "descricao": "Soma nível de Bárbaro em testes de Resistência. Imune a medo.", "tipo": "passivo" }
+        ]},
+        { "nivel": 3, "escolhas": 0, "bonus_atributos": { "HP": 20, "FOR": 2, "MP": 35 }, "habilidades": [] },
+        { "nivel": 4, "escolhas": 1, "habilidades": [
+            { "id": "golpe_extra_barb", "nome": "Golpe Extra", "custo_mp": 0, "descricao": "Ao acertar golpe: 1 vez/turno pode usar reação para dar golpe extra.", "tipo": "reacao" },
+            { "id": "gira_gira", "nome": "Gira Gira Gira", "custo_mp": 0, "descricao": "Avança em espiral causando dano da arma em área (fogo amigo).", "tipo": "ativo" },
+            { "id": "adaptabilidade", "nome": "Adaptabilidade", "custo_mp": 0, "descricao": "Corpo adaptado: redução de dano 4 permanente.", "tipo": "passivo" }
+        ]},
+        { "nivel": 5, "escolhas": 1, "habilidades": [
+            { "id": "ataque_temerario", "nome": "Ataque Temerário", "custo_mp": 0, "descricao": "+2d dano mas -4 acerto.", "tipo": "passivo" },
+            { "id": "golpe_duplo_barb", "nome": "Golpe Duplo", "custo_mp": 0, "descricao": "Arma em cada mão: cada ação conta como 2 golpes.", "tipo": "passivo" },
+            { "id": "furia_melhorada", "nome": "Fúria Melhorada", "custo_mp": 0, "descricao": "Em Fúria: +2 no acerto.", "tipo": "passivo" }
+        ]},
+        { "nivel": 6, "escolhas": 1, "habilidades": [
+            { "id": "golpe_pesado_aprimorado", "nome": "Golpe de Espada Pesada Aprimorado", "custo_mp": 8, "descricao": "Causa 1,5x (+50%) o dano do Golpe de Espada Pesada.", "tipo": "ativo", "requisito": "golpe_pesado_barb" }
+        ]},
+        { "nivel": 7, "escolhas": 0, "bonus_atributos": { "HP": 35, "FOR": 3, "MP": 45 }, "habilidades": [] },
+        { "nivel": 8, "escolhas": 1, "habilidades": [
+            { "id": "grito_aprimorado", "nome": "Grito Intimidador Aprimorado", "custo_mp": 0, "descricao": "+2 vantagem no Grito Intimidador.", "tipo": "passivo", "requisito": "grito_intimidador" }
+        ]},
+        { "nivel": 9, "escolhas": 1, "habilidades": [
+            { "id": "salto_barbaro", "nome": "Salto Bárbaro", "custo_mp": 0, "descricao": "Salta sobre inimigo causando dano FOR+CON. CD 16: derruba oponente.", "tipo": "ativo" }
+        ]},
+        { "nivel": 10, "escolhas": 1, "habilidades": [
+            { "id": "imóvel_pedra", "nome": "Imóvel como Pedra", "custo_mp": 0, "descricao": "+3 em testes contra empurrar, derrubar ou agarrar.", "tipo": "passivo" }
+        ]},
+        { "nivel": 11, "escolhas": 1, "habilidades": [
+            { "id": "frenesi", "nome": "Frenesi", "custo_mp": 0, "descricao": "+1d a cada 15 de vida perdida (acumulativo).", "tipo": "passivo" }
+        ]},
+        { "nivel": 12, "escolhas": 1, "habilidades": [
+            { "id": "gira_x2", "nome": "Gira Gira Gira x2", "custo_mp": 0, "descricao": "Dobra o dano do Gira Gira Gira.", "tipo": "passivo", "requisito": "gira_gira" }
+        ]}
+      ]
+    },
+    {
+      "id": "guerreiro",
+      "nome": "Guerreiro",
+      "descricao": "Combatente treinado e versátil, mestre do uso de armas e armaduras.",
+      "tipo": "corpo-a-corpo",
+      "atributo_primario": "FOR",
+      "atributo_secundario": "CON",
+      "hp_base": 30,
+      "mp_base": 10,
+      "hp_por_nivel": "3d6+4",
+      "mp_por_nivel": 8,
+      "bonus_inicial": { "FOR": 1 },
+      "itens_iniciais": ["Escudo (+1 CA) + Espada (2d6) ou Espada Larga 2 mãos (2d8)", "Armadura de Couro Média (+3 CA)", "Poção de Vida (2d6)", "Poção de Mana (2d4)", "100 Moedas"],
+      "habilidades_iniciais": [
+        { "id": "golpe_pesado_guer", "nome": "Golpe de Espada Pesado", "custo_mp": 3, "descricao": "+1d de dano ao acertar golpe. Apenas armas de 2 mãos.", "tipo": "ativo" },
+        { "id": "aparar", "nome": "Aparar", "custo_mp": 0, "descricao": "Reação: apara golpe tomando metade do dano. 1 uso/turno.", "tipo": "reacao" },
+        { "id": "duro_matar_guer", "nome": "Duro de Matar", "custo_mp": 0, "descricao": "Ignora um dano fatal, ficando com 1 HP. 1 uso/dia.", "tipo": "passivo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "investida_guer", "nome": "Investida", "custo_mp": 5, "descricao": "Avança até 2 ações de movimento, causa 2d6 e derruba (CD FOR vs CON).", "tipo": "ativo" },
+        { "id": "provocar_guer", "nome": "Provocar", "custo_mp": 0, "descricao": "Provoca todos os inimigos em área (CD CAR+2 vs SAB).", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "mestre_armas",
+          "nome": "Mestre das Armas",
+          "descricao": "Especialista em maximizar o potencial de qualquer arma.",
+          "bonus": "+1d no dado de dano de todas as armas.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_ma_maestria", "nome": "Maestria Total", "custo_mp": 0, "descricao": "Com arma treinada: +3 acerto e +3 dano. Crítico em 19-20." },
+            { "nivel": 10, "id": "sub_ma_arte_guerra", "nome": "Arte da Guerra", "custo_mp": 10, "descricao": "2 ataques extras por ação padrão por 3 turnos." },
+            { "nivel": 15, "id": "sub_ma_lenda", "nome": "Lenda das Armas", "custo_mp": 0, "descricao": "Qualquer arma em mãos causa dano mágico. Crítico em 18-20 e dobra dano crítico." }
+          ]
+        },
+        {
+          "id": "cavaleiro_batalha",
+          "nome": "Cavaleiro de Batalha",
+          "descricao": "Combina disciplina marcial com poderes arcanos.",
+          "bonus": "Pode gastar MP para melhorar ataques. Começa com 2 magias de nível 1.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_cb_imbui", "nome": "Imbuir Arma", "custo_mp": 8, "descricao": "Imbuía arma com elemento (fogo/gelo/relâmpago) por 3 turnos: +2d6 do elemento." },
+            { "nivel": 10, "id": "sub_cb_escudo_arcano", "nome": "Escudo Arcano", "custo_mp": 10, "descricao": "Cria escudo de energia que absorve 25 de dano. Ativo por 2 turnos." },
+            { "nivel": 15, "id": "sub_cb_forma_arcana", "nome": "Forma Arcana", "custo_mp": 18, "descricao": "Por 4 turnos: ataques causam dano arcano puro, ignora armadura, +2d10 dano." }
+          ]
+        }
+      ],
+      "niveis": [
+        { "nivel": 1, "escolhas": 1, "habilidades": [
+            { "id": "treinamento_guerreiro", "nome": "Treinamento de Guerreiro", "custo_mp": 0, "descricao": "Escolhe uma arma: +2 acerto e dano. A cada 4 níveis: +1. (1 uso para sempre)", "tipo": "passivo" },
+            { "id": "aparar_nivel1", "nome": "Aparar (Aprimorado)", "custo_mp": 0, "descricao": "Reação: apara golpe reduzindo metade do dano.", "tipo": "reacao" },
+            { "id": "provocar_nivel1", "nome": "Provocar", "custo_mp": 0, "descricao": "Provoca inimigos em área (CD CAR+2 vs SAB).", "tipo": "ativo" }
+        ]},
+        { "nivel": 2, "escolhas": 1, "habilidades": [
+            { "id": "armadura_melhorada", "nome": "Armadura Melhorada", "custo_mp": 0, "descricao": "+1 CA com armaduras médias.", "tipo": "passivo" },
+            { "id": "golpe_escudo", "nome": "Golpe de Escudo", "custo_mp": 0, "descricao": "+1 dano usando escudo como arma.", "tipo": "passivo" },
+            { "id": "destruidor", "nome": "Destruidor", "custo_mp": 0, "descricao": "+1 no multiplicador de crítico.", "tipo": "passivo" }
+        ]},
+        { "nivel": 3, "escolhas": 0, "bonus_atributos": { "HP": 25, "FOR": 1, "MP": 35 }, "habilidades": [] }
+      ]
+    },
+    {
+      "id": "ladino",
+      "nome": "Ladino",
+      "descricao": "Especialista em furtividade e ataques precisos que lida com venenos, armadilhas e golpes mortais.",
+      "tipo": "corpo-a-corpo",
+      "atributo_primario": "DES",
+      "atributo_secundario": "INT",
+      "hp_base": 20,
+      "mp_base": 15,
+      "hp_por_nivel": "1d3+3",
+      "mp_por_nivel": 6,
+      "bonus_inicial": { "DES": 1 },
+      "itens_iniciais": ["2x Adagas (2d3)", "2x Kit Desarme Armadilha", "Poção de Vida", "Poção de Mana", "Frasco de Veneno", "Armadura de Couro Leve (+2 CA)"],
+      "habilidades_iniciais": [
+        { "id": "ataque_furtivo", "nome": "Ataque Furtivo", "custo_mp": 0, "descricao": "+2d2 dano em alvo desprevenido.", "tipo": "ativo" },
+        { "id": "esquiva_astuta", "nome": "Esquiva Astuta", "custo_mp": 0, "descricao": "+1 CA contra um ataque.", "tipo": "reacao" },
+        { "id": "esconder_sombras", "nome": "Esconder-se nas Sombras", "custo_mp": 4, "descricao": "Fica oculto em luz moderada. Percepção CD18 para detectar.", "tipo": "ativo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "veneno_basico", "nome": "Veneno Básico", "custo_mp": 6, "descricao": "Próximo ataque causa +2d2 veneno contínuo 1d3.", "tipo": "ativo" },
+        { "id": "mao_rapida", "nome": "Mão Rápida", "custo_mp": 3, "descricao": "Rouba item ou desarma armadilha como ação bônus. Itens pequenos. DT15.", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "assassino_sub",
+          "nome": "Assassino",
+          "descricao": "Especialista em eliminar alvos antes de serem notados.",
+          "bonus": "Primeiro ataque saindo da ocultação causa +2d6 adicional.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_as_morte_silenciosa", "nome": "Morte Silenciosa", "custo_mp": 12, "descricao": "Ataque de uma ação completa: dano dobrado + alvo não pode gritar por 2 turnos." },
+            { "nivel": 10, "id": "sub_as_fantasma", "nome": "Fantasma", "custo_mp": 0, "descricao": "Pode se mover em velocidade total enquanto oculto sem testes.", "tipo": "passivo" },
+            { "nivel": 15, "id": "sub_as_golpe_mortal", "nome": "Golpe Mortal Supremo", "custo_mp": 20, "descricao": "Combo: Ataque Furtivo + Ocultação = 12d6 + alvo faz Fortitude CD25 ou morre." }
+          ]
+        },
+        {
+          "id": "trapaceiro_arcano",
+          "nome": "Trapaceiro Arcano",
+          "descricao": "Combina magia com a destreza do Ladino.",
+          "bonus": "Pode lançar magias de ilusão e encantamento de nível baixo.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_ta_toque_magico", "nome": "Toque Mágico", "custo_mp": 8, "descricao": "Ataque furtivo pode aplicar efeito de magia de nível 1 gratuitamente." },
+            { "nivel": 10, "id": "sub_ta_ilusao_perfeita", "nome": "Ilusão Perfeita", "custo_mp": 12, "descricao": "Cria ilusão idêntica a si mesmo por 3 turnos. Ataques contra a ilusão são ignorados." },
+            { "nivel": 15, "id": "sub_ta_roubo_magia", "nome": "Roubo de Magia", "custo_mp": 0, "descricao": "Ao esquivar de magia: pode redirecionar para outro alvo. 1 uso/combate." }
+          ]
+        }
+      ],
+      "niveis": [
+        { "nivel": 1, "escolhas": 1, "habilidades": [
+            { "id": "ataque_furtivo_ap", "nome": "Ataque Furtivo Aprimorado", "custo_mp": 0, "descricao": "Ataque Furtivo causa 2d4.", "tipo": "passivo", "requisito": "ataque_furtivo" },
+            { "id": "golpe_rapido", "nome": "Golpe Rápido", "custo_mp": 4, "descricao": "Ataca duas vezes com arma leve (segundo -2 acerto).", "tipo": "ativo" },
+            { "id": "furtividade_ap", "nome": "Furtividade Aprimorada", "custo_mp": 0, "descricao": "+2 permanente em Furtividade e Esconder-se.", "tipo": "passivo" }
+        ]},
+        { "nivel": 2, "escolhas": 1, "habilidades": [
+            { "id": "veneno_paralisante", "nome": "Veneno Paralisante", "custo_mp": 8, "descricao": "2d4 veneno + alvo lento (50% mov) por 2 turnos.", "tipo": "ativo", "requisito": "veneno_basico" },
+            { "id": "esquiva_aprimorada", "nome": "Esquiva Aprimorada", "custo_mp": 0, "descricao": "+2 CA e pode ser usada 3 vezes/turno.", "tipo": "passivo", "requisito": "esquiva_astuta" },
+            { "id": "emboscada", "nome": "Emboscada", "custo_mp": 6, "descricao": "Oculto: +2d3 dano extra e derruba alvo (CD DES). Combo com Ataque Furtivo.", "tipo": "ativo", "combo": ["ataque_furtivo"] }
+        ]},
+        { "nivel": 3, "escolhas": 1, "habilidades": [
+            { "id": "corte_sombras", "nome": "Corte nas Sombras", "custo_mp": 7, "descricao": "Ataca enquanto oculto sem perder ocultação. +1d4 extra.", "tipo": "ativo", "requisito": "esconder_sombras" },
+            { "id": "reflexos_ladrao", "nome": "Reflexos de Ladrão", "custo_mp": 0, "descricao": "+2 permanente em Iniciativa e +1 CA sem armadura pesada/média.", "tipo": "passivo" },
+            { "id": "intuicao_ladino", "nome": "Intuição de Ladino", "custo_mp": 0, "descricao": "Não fica surpreso em ataques surpresa. +2 em percepção em situações estranhas.", "tipo": "passivo" }
+        ]},
+        { "nivel": 4, "escolhas": 1, "habilidades": [
+            { "id": "veneno_letal", "nome": "Veneno Letal", "custo_mp": 10, "descricao": "+2d6 imediato + 2d4/turno por 3 turnos.", "tipo": "ativo", "requisito": "veneno_basico" },
+            { "id": "mao_fantasma", "nome": "Mão do Fantasma", "custo_mp": 5, "descricao": "Rouba como ação livre (DT16). Itens médios (tamanho adaga).", "tipo": "ativo", "requisito": "mao_rapida" },
+            { "id": "golpe_desorientador", "nome": "Golpe Desorientador", "custo_mp": 6, "descricao": "+2d4 dano e alvo perde próxima ação (50% chance).", "tipo": "ativo" }
+        ]},
+        { "nivel": 5, "escolhas": 1, "habilidades": [
+            { "id": "ataque_furtivo_avancado", "nome": "Ataque Furtivo Avançado", "custo_mp": 0, "descricao": "+3d4 dano.", "tipo": "passivo", "requisito": "ataque_furtivo_ap" },
+            { "id": "movimento_fantasma", "nome": "Movimento Fantasma", "custo_mp": 6, "descricao": "Move até 9m sem provocar ataques de oportunidade.", "tipo": "ativo" },
+            { "id": "veneno_sangramento", "nome": "Veneno de Sangramento", "custo_mp": 9, "descricao": "+2d6 veneno + 1d6 sangramento/turno por 3 turnos.", "tipo": "ativo", "requisito": "veneno_basico" }
+        ]},
+        { "nivel": 6, "escolhas": 1, "habilidades": [
+            { "id": "evasao", "nome": "Evasão", "custo_mp": 0, "descricao": "Esquiva bem-sucedida = 0 dano em área. Falha = metade.", "tipo": "passivo" },
+            { "id": "golpe_costas", "nome": "Golpe nas Costas", "custo_mp": 8, "descricao": "Pelas costas/oculto: +3d4 + sangramento 2d4/turno por 2 turnos.", "tipo": "ativo", "requisito": "ataque_furtivo" },
+            { "id": "armadilha_fio", "nome": "Armadilha de Fio", "custo_mp": 10, "descricao": "Armadilha rápida: 3d3 + imobiliza primeiro inimigo (CD16).", "tipo": "ativo" }
+        ]},
+        { "nivel": 7, "escolhas": 1, "habilidades": [
+            { "id": "desvio_perfeito", "nome": "Desvio Perfeito", "custo_mp": 0, "descricao": "2x/combate: anula completamente ataque corpo-a-corpo ou distância (reação).", "tipo": "reacao", "requisito": "esquiva_astuta" },
+            { "id": "sombra_viva", "nome": "Sombra Viva", "custo_mp": 12, "descricao": "Ataque nas sombras causa 2d4 sem perder ocultação.", "tipo": "ativo" },
+            { "id": "ataque_furtivo_mestre", "nome": "Ataque Furtivo Mestre", "custo_mp": 0, "descricao": "+4d4+DES dano.", "tipo": "passivo", "requisito": "ataque_furtivo_avancado" }
+        ]},
+        { "nivel": 8, "escolhas": 1, "habilidades": [
+            { "id": "veneno_mortal", "nome": "Veneno Mortal", "custo_mp": 12, "descricao": "+3d6 imediato + 3d3/turno por 4 turnos. CON CD18 ou envenenado (-2 ataques).", "tipo": "ativo", "requisito": "veneno_letal" },
+            { "id": "roubo_perfeito", "nome": "Roubo Perfeito", "custo_mp": 12, "descricao": "Rouba como ação bônus sem teste (itens pequenos/médios).", "tipo": "ativo", "requisito": "mao_rapida" }
+        ]},
+        { "nivel": 9, "escolhas": 1, "habilidades": [
+            { "id": "golpe_fatal_lad", "nome": "Golpe Fatal", "custo_mp": 10, "descricao": "Alvo abaixo de 10% HP: dano dobrado.", "tipo": "passivo", "requisito": "ataque_furtivo" },
+            { "id": "mestre_sombras", "nome": "Mestre das Sombras", "custo_mp": 0, "descricao": "+3 Furtividade. Pode se esconder em qualquer luz (CD20 para detectar).", "tipo": "passivo", "requisito": "esconder_sombras" }
+        ]},
+        { "nivel": 10, "escolhas": 1, "habilidades": [
+            { "id": "ataque_furtivo_epico", "nome": "Ataque Furtivo Épico", "custo_mp": 0, "descricao": "+5d5+DES dano.", "tipo": "passivo", "requisito": "ataque_furtivo_mestre" },
+            { "id": "teleporte_sombras", "nome": "Teleporte das Sombras", "custo_mp": 12, "descricao": "Teleporta até 12m para área sombreada visível. Sem ataque de oportunidade.", "tipo": "ativo" }
+        ]},
+        { "nivel": 11, "escolhas": 1, "habilidades": [
+            { "id": "golpe_assassino", "nome": "Golpe do Assassino", "custo_mp": 15, "descricao": "5d4 + 2d5 sangramento. Derruba inimigo (CD20).", "tipo": "ativo", "requisito": "golpe_costas" },
+            { "id": "evasao_suprema", "nome": "Evasão Suprema", "custo_mp": 0, "descricao": "Qualquer Reflexo: 50% dano. Área: 25% em falha de esquiva.", "tipo": "passivo", "requisito": "evasao" }
+        ]},
+        { "nivel": 12, "escolhas": 1, "habilidades": [
+            { "id": "mestre_ladrao_supremo", "nome": "Mestre Ladrão Supremo", "custo_mp": 0, "descricao": "+4 em Furtividade, Roubo, Desarmar Armadilhas e Arrombamento.", "tipo": "passivo" },
+            { "id": "golpe_final_sombras", "nome": "Golpe Final das Sombras", "custo_mp": 18, "descricao": "+6d6 dano furtivo. Se matar: recupera 18 MP e esconde-se como ação livre.", "tipo": "ativo", "requisito": "ataque_furtivo", "combo": ["esconder_sombras", "ataque_furtivo"] }
+        ]}
+      ]
+    },
+    {
+      "id": "mago",
+      "nome": "Mago",
+      "descricao": "Estudioso da magia arcana que domina elementos e feitiços poderosos a partir do grimório.",
+      "tipo": "distancia",
+      "atributo_primario": "INT",
+      "atributo_secundario": "SAB",
+      "hp_base": 14,
+      "mp_base": 30,
+      "hp_por_nivel": "1d3+2",
+      "mp_por_nivel": 25,
+      "bonus_inicial": { "INT": 1 },
+      "itens_iniciais": ["Cajado (+10 Mana, 2d2) ou Grimório (+20 Mana)", "Armadura de Couro Leve (+2 CA)", "Poção de Vida (2d6)", "2x Poção de Mana (2d4)", "200 Moedas"],
+      "habilidades_iniciais": [
+        { "id": "missil_magico_mag", "nome": "Míssil Mágico", "custo_mp": 1, "descricao": "Projétil mágico causa 1d2. Sempre acerta.", "tipo": "ativo" },
+        { "id": "bola_fogo", "nome": "Bola de Fogo", "custo_mp": 8, "descricao": "Bola de fogo 2d8 em área. Esquiva = metade.", "tipo": "ativo" },
+        { "id": "duro_matar_mag", "nome": "Duro de Matar", "custo_mp": 0, "descricao": "Ignora dano fatal, fica com 1 HP. 1 uso/dia.", "tipo": "passivo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "escudo_mana_mag", "nome": "Escudo de Mana", "custo_mp": 8, "descricao": "Barreira absorve 4 de dano.", "tipo": "ativo" },
+        { "id": "missil_gelo_ini", "nome": "Míssil de Gelo", "custo_mp": 10, "descricao": "Projétil perfurante de gelo: 2d10.", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "evocador_sub",
+          "nome": "Evocador",
+          "descricao": "Especialista em magias de dano elementar massivo.",
+          "bonus": "Magias de dano causam +1d6 do elemento respectivo.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_ev_surto", "nome": "Surto Elementar", "custo_mp": 15, "descricao": "Próxima magia de dano causa dano dobrado e ignora resistências. 1 uso/combate." },
+            { "nivel": 10, "id": "sub_ev_tempestade", "nome": "Tempestade Elemental", "custo_mp": 20, "descricao": "Área 12m: 6d8 de dano elementar misto (fogo+gelo+relâmpago) por 2 turnos." },
+            { "nivel": 15, "id": "sub_ev_apocalipse_el", "nome": "Apocalipse Elemental", "custo_mp": 35, "descricao": "Área 20m: 10d10 dano. Alvo deve Resistir CON CD22 ou fica atordoado 2 turnos." }
+          ]
+        },
+        {
+          "id": "necromante_sub",
+          "nome": "Necromante",
+          "descricao": "Mestre da vida e da morte que controla mortos-vivos.",
+          "bonus": "Mortos-vivos controlados têm +50% HP e +1d6 dano.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_nc_levantar", "nome": "Levantar Morto", "custo_mp": 12, "descricao": "Levanta cadáver como zumbi que obedece ordens por 1 hora." },
+            { "nivel": 10, "id": "sub_nc_exercito", "nome": "Exército dos Mortos", "custo_mp": 20, "descricao": "Levanta até 5 mortos simultaneamente. Duram 1 combate." },
+            { "nivel": 15, "id": "sub_nc_lich", "nome": "Caminho do Lich", "custo_mp": 30, "descricao": "Por 4 turnos: imune a dano necrótico, drena 2d6 HP de todos inimigos/turno." }
+          ]
+        }
+      ],
+      "niveis": [
+        { "nivel": 1, "escolhas": 1, "habilidades": [
+            { "id": "missil_aprimorado", "nome": "Míssil Mágico Aprimorado", "custo_mp": 3, "descricao": "2d4 dano. Sempre acerta.", "tipo": "ativo", "requisito": "missil_magico_mag" },
+            { "id": "missil_gelo_n1", "nome": "Míssil de Gelo", "custo_mp": 10, "descricao": "2d5 dano de gelo. Perfura materiais finos.", "tipo": "ativo" },
+            { "id": "escudo_mana_n1", "nome": "Escudo de Mana", "custo_mp": 8, "descricao": "Barreira absorve 4 dano.", "tipo": "ativo" }
+        ]},
+        { "nivel": 2, "escolhas": 1, "habilidades": [
+            { "id": "rajada_raios", "nome": "Rajada de Raios", "custo_mp": 12, "descricao": "Raios em linha causam 2d6.", "tipo": "ativo" },
+            { "id": "brilho", "nome": "Brilho", "custo_mp": 6, "descricao": "Explosão de luz: alvo ofuscado (-1 ataques). Não afeta cegos.", "tipo": "ativo" },
+            { "id": "consertar", "nome": "Consertar", "custo_mp": 8, "descricao": "Repara objeto mundano. Não afeta itens mágicos.", "tipo": "utilidade" }
+        ]},
+        { "nivel": 3, "escolhas": 1, "habilidades": [
+            { "id": "detectar_venenos", "nome": "Detectar Venenos", "custo_mp": 0, "descricao": "Detecta veneno em criatura/objeto. Medicina CD20 para identificar tipo.", "tipo": "utilidade" },
+            { "id": "detectar_magia", "nome": "Detectar Magia", "custo_mp": 0, "descricao": "Detecta energia mágica em 9m por 10 minutos.", "tipo": "utilidade" },
+            { "id": "maos_magicas", "nome": "Mãos Mágicas", "custo_mp": 0, "descricao": "Move objetos à distância (4,5m/rodada).", "tipo": "utilidade" },
+            { "id": "pasmar", "nome": "Pasmar", "custo_mp": 0, "descricao": "Confunde mente do alvo. Falha em Vontade = pasmo 1 rodada.", "tipo": "ativo" }
+        ]},
+        { "nivel": 4, "escolhas": 1, "habilidades": [
+            { "id": "raio_acido", "nome": "Raio de Ácido", "custo_mp": 12, "descricao": "2d3 + 1d3 na próxima rodada.", "tipo": "ativo" },
+            { "id": "romper_morto", "nome": "Romper Morto-Vivo", "custo_mp": 8, "descricao": "2d4 dano apenas contra mortos-vivos.", "tipo": "ativo" },
+            { "id": "resistencia_mag", "nome": "Resistência", "custo_mp": 10, "descricao": "+2 em testes de resistência por 1 turno.", "tipo": "ativo" }
+        ]},
+        { "nivel": 5, "escolhas": 1, "habilidades": [
+            { "id": "alarme", "nome": "Alarme", "custo_mp": 2, "descricao": "Alerta telepático ou sonoro quando criatura Diminuta+ invade área protegida.", "tipo": "utilidade" }
+        ]},
+        { "nivel": 6, "escolhas": 1, "habilidades": [
+            { "id": "toque_chocante", "nome": "Toque Chocante", "custo_mp": 12, "descricao": "2d8 elétrico. Armadura de metal: +3 no ataque.", "tipo": "ativo" },
+            { "id": "suportar_elementos", "nome": "Suportar Elementos", "custo_mp": 10, "descricao": "Criatura imune a temperaturas extremas.", "tipo": "utilidade" },
+            { "id": "sono_mag", "nome": "Sono", "custo_mp": 0, "descricao": "Lança 2d4 criaturas em sono mágico (por nível, criaturas com menos níveis primeiro).", "tipo": "ativo" }
+        ]},
+        { "nivel": 7, "escolhas": 1, "habilidades": [
+            { "id": "servos_trevas", "nome": "Servos das Trevas", "custo_mp": 0, "descricao": "Ergue mortos criando Unidade de Zumbis. Agem em conjunto. 1 unidade por vez.", "tipo": "ativo" }
+        ]},
+        { "nivel": 8, "escolhas": 1, "habilidades": [
+            { "id": "misseis_magicos", "nome": "Mísseis Mágicos", "custo_mp": 20, "descricao": "2d4 setas: alvos diferentes (3d4+INT cada) ou mesmo alvo (5d4+INT+SAB). Sempre acerta.", "tipo": "ativo" },
+            { "id": "maos_flamejantes", "nome": "Mãos Flamejantes", "custo_mp": 12, "descricao": "Jato de chamas: 4d6 na área. 2d4 fogo/turno.", "tipo": "ativo" },
+            { "id": "invocar_monstro_1", "nome": "Invocar Monstro I", "custo_mp": 0, "descricao": "Invoca monstro Pequeno (PV15, CA14, ataque +3 1d4+1). Permanece até ser destruído.", "tipo": "ativo" }
+        ]},
+        { "nivel": 9, "escolhas": 1, "habilidades": [
+            { "id": "escudo_arcano_maior", "nome": "Escudo Arcano Maior", "custo_mp": 0, "descricao": "+5 CA e imunidade a Míssil Mágico.", "tipo": "ativo" },
+            { "id": "enfeiticar_pessoa", "nome": "Enfeitiçar Pessoa", "custo_mp": 0, "descricao": "Controla ações de uma pessoa (CD15).", "tipo": "ativo" },
+            { "id": "chuva_fogo", "nome": "Chuva de Fogo", "custo_mp": 0, "descricao": "Área 20m: 6d6 dano de fogo/turno.", "tipo": "ativo" },
+            { "id": "escudo_domo", "nome": "Escudo em Domo", "custo_mp": 0, "descricao": "Domo 8m: absorve 10d5+8 dano total.", "tipo": "ativo" }
+        ]}
+      ]
+    },
+    {
+      "id": "arqueiro",
+      "nome": "Arqueiro",
+      "descricao": "Atirador preciso que domina o combate à distância com flechas comuns e mágicas.",
+      "tipo": "distancia",
+      "atributo_primario": "DES",
+      "atributo_secundario": "INT",
+      "hp_base": 15,
+      "mp_base": 15,
+      "hp_por_nivel": "2d3+3",
+      "mp_por_nivel": 8,
+      "bonus_inicial": { "DES": 1 },
+      "itens_iniciais": ["Arco Curto (2d6) ou Arco Longo (2d8)", "Armadura de Couro Leve (+2 CA)", "Poção de Vida", "Poção de Mana", "120 Moedas"],
+      "habilidades_iniciais": [
+        { "id": "mira_precisa", "nome": "Mira Precisa", "custo_mp": 5, "descricao": "+1 acerto por 2 turnos.", "tipo": "ativo" },
+        { "id": "tiro_forte", "nome": "Tiro Forte", "custo_mp": 5, "descricao": "+1d dano final no próximo golpe.", "tipo": "ativo" },
+        { "id": "disparo_rapido", "nome": "Disparo Rápido", "custo_mp": 8, "descricao": "2 flechas no mesmo turno. Cada: 2d7 dano, -1 acerto.", "tipo": "ativo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "chuva_flechas", "nome": "Chuva de Flechas", "custo_mp": 12, "descricao": "6 flechas em área: 3d5 (fogo amigo). Esquiva bem-sucedida = metade.", "tipo": "ativo" },
+        { "id": "ocultacao", "nome": "Ocultação", "custo_mp": 12, "descricao": "Entra em furtividade instantânea se inimigo não te vê.", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "atirador_elite",
+          "nome": "Atirador de Elite",
+          "descricao": "Especialista em um único tiro devastador de longa distância.",
+          "bonus": "+2 acerto a cada 3 níveis. Alcance aumentado em 50%.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_ae_tiro_perfeito", "nome": "Tiro Perfeito", "custo_mp": 12, "descricao": "Ação completa: tiro com dano triplo que sempre acerta (não falha em 1 natural)." },
+            { "nivel": 10, "id": "sub_ae_eagle_eye", "nome": "Olho de Falcão", "custo_mp": 0, "descricao": "Vê perfeitamente até 300m. Ataques à distância máxima não têm penalidade. Crítico em 19-20." },
+            { "nivel": 15, "id": "sub_ae_tiro_divino", "nome": "Tiro Divino", "custo_mp": 20, "descricao": "Flecha de energia pura: 8d10 dano. Perfura até 3 alvos em linha." }
+          ]
+        },
+        {
+          "id": "cacador",
+          "nome": "Caçador",
+          "descricao": "Rastreador que marca alvos para abates eficientes.",
+          "bonus": "Pode marcar 1 alvo por combate: +1d6 em todos os ataques contra ele.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_cac_presa", "nome": "Marcar Presa", "custo_mp": 8, "descricao": "Alvo marcado recebe +2d6 e está sempre como desprevenido para o Arqueiro." },
+            { "nivel": 10, "id": "sub_cac_cacar", "nome": "Instinto de Caça", "custo_mp": 0, "descricao": "Sabe a localização do alvo marcado em 1km. Nunca erra tiro contra marcado." },
+            { "nivel": 15, "id": "sub_cac_execucao", "nome": "Execução do Caçador", "custo_mp": 15, "descricao": "Contra alvo marcado abaixo de 30% HP: dano quadruplicado." }
+          ]
+        }
+      ],
+      "niveis": [
+        { "nivel": 1, "escolhas": 1, "habilidades": [
+            { "id": "flecha_flamejante", "nome": "Flecha Flamejante", "custo_mp": 0, "descricao": "Flecha de fogo: 2d4.", "tipo": "ativo" },
+            { "id": "flecha_congelante", "nome": "Flecha Congelante", "custo_mp": 0, "descricao": "Flecha de gelo: 2d3 + causa Lentidão.", "tipo": "ativo" },
+            { "id": "tiro_perfurante", "nome": "Tiro Perfurante", "custo_mp": 0, "descricao": "Flecha perfurante: 3d4. Perfura materiais finos.", "tipo": "ativo" }
+        ]}
+      ]
+    },
+    {
+      "id": "clerigo",
+      "nome": "Clérigo",
+      "descricao": "Servo divino que canaliza curas milagrosas e poderes sagrados para proteger aliados.",
+      "tipo": "suporte",
+      "atributo_primario": "SAB",
+      "atributo_secundario": "CON",
+      "hp_base": 15,
+      "mp_base": 20,
+      "hp_por_nivel": "1d4+2",
+      "mp_por_nivel": 20,
+      "bonus_inicial": { "SAB": 1 },
+      "bonus_por_nivel": { "SAB": 1 },
+      "itens_iniciais": ["Cajado 2 mãos (+10 Mana, 2d2) ou Cruz (+15 Mana)", "Armadura de Couro Leve (+2 CA)", "2x Poção de Vida (2d6)", "Poção de Mana (2d4)", "0 Moedas"],
+      "habilidades_iniciais": [
+        { "id": "escudo_mana_cler", "nome": "Escudo de Mana", "custo_mp": 8, "descricao": "Barreira em aliado absorve 4 dano.", "tipo": "ativo" },
+        { "id": "cura_simples", "nome": "Cura Simples", "custo_mp": 8, "descricao": "Cura aliado em 2d4. Estado Morrendo → Estável.", "tipo": "ativo" },
+        { "id": "melhoria_cler", "nome": "Melhoria", "custo_mp": 12, "descricao": "Aumenta 1 atributo de aliado em +2 por 2+1d4 turnos (acaba com a cena).", "tipo": "ativo" }
+      ],
+      "habilidades_opcionais_iniciais": [
+        { "id": "palavra_curativa", "nome": "Palavra Curativa", "custo_mp": 8, "descricao": "Cura aliado distante (1 mov) em 3d3.", "tipo": "ativo" },
+        { "id": "punhal_divino_cler", "nome": "Punhal Divino", "custo_mp": 10, "descricao": "Raio cai do céu causando 3d4 dano.", "tipo": "ativo" }
+      ],
+      "subclasses": [
+        {
+          "id": "sacerdote_vida",
+          "nome": "Sacerdote da Vida",
+          "descricao": "Mestre absoluto da cura e restauração divina.",
+          "bonus": "Todas as curas curam +25% adicional.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_sv_milagre_cura", "nome": "Milagre de Cura", "custo_mp": 15, "descricao": "Cura todos os aliados em 6m em 3d8 HP simultaneamente." },
+            { "nivel": 10, "id": "sub_sv_resurreicao", "nome": "Ressurreição", "custo_mp": 25, "descricao": "Ressuscita aliado morto há menos de 1 hora com 50% HP. 1 uso/dia." },
+            { "nivel": 15, "id": "sub_sv_cura_perfeita", "nome": "Cura Perfeita", "custo_mp": 20, "descricao": "Restaura HP, MP e remove TODOS os efeitos de um aliado. 2 usos/dia." }
+          ]
+        },
+        {
+          "id": "sacerdote_guerra",
+          "nome": "Sacerdote da Guerra",
+          "descricao": "Guerreiro sagrado que mistura combate e fé.",
+          "bonus": "Pode usar armas marciais. Ataques causam +1d4 dano sagrado.",
+          "habilidades_exclusivas": [
+            { "nivel": 6, "id": "sub_sg_benção_batalha", "nome": "Bênção de Batalha", "custo_mp": 10, "descricao": "Por 3 turnos: +2 acerto e +2 dano para todos aliados em 6m." },
+            { "nivel": 10, "id": "sub_sg_furia_sagrada", "nome": "Fúria Sagrada", "custo_mp": 15, "descricao": "Por 3 turnos: cada acerto cura 1d6 HP do Clérigo." },
+            { "nivel": 15, "id": "sub_sg_avatar_batalha", "nome": "Avatar de Batalha", "custo_mp": 20, "descricao": "Por 4 turnos: +4 CA, +3d6 sagrado em ataques, reação extra." }
+          ]
+        }
+      ],
+      "niveis": [
+        { "nivel": 1, "escolhas": 1, "habilidades": [
+            { "id": "escudo_mana_n1_cler", "nome": "Escudo de Mana", "custo_mp": 6, "descricao": "Escudo em si ou aliado: aguenta 6 dano.", "tipo": "ativo" },
+            { "id": "melhoria_n1", "nome": "Melhoria", "custo_mp": 4, "descricao": "+2 no próximo teste de aliado.", "tipo": "ativo" },
+            { "id": "bencao_divina_cler", "nome": "Bênção Divina", "custo_mp": 5, "descricao": "Aliado +1 em ataques por 3 turnos.", "tipo": "ativo" }
+        ]}
+      ]
+    }
+  ]
+}
